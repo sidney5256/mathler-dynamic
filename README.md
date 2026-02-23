@@ -1,46 +1,80 @@
-# Getting Started with Create React App
+# Mathler Dynamic
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A Wordle‑style math puzzle game built for the **Dynamic Labs Frontend Take‑Home**.  
+Players guess mathematical expressions that equal a target number within six tries.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Wordle‑style gameplay** — color feedback for each character (green, yellow, gray)  
+- **Operator precedence** respected (`*` and `/` before `+` and `-`)  
+- **Local persistence** — progress saved in `localStorage`  
+- **Login stub** — placeholder for Dynamic authentication  
+- **Clean React architecture** with hooks and modular components  
+- **Inline styling** for simplicity and portability  
+- **Unit tests** for core logic (`evaluate` and `feedback`)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+---
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Tech Stack
 
-### `npm test`
+- **React 18 + TypeScript**
+- **mathjs** for safe expression evaluation
+- **CRACO** for Webpack customization
+- **Jest** for testing
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## Design Decisions
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. **Local persistence**  
+   Game state (`guesses`, `feedbacks`, `status`) is stored in `localStorage` via `useGameState.ts`.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. **Dynamic SDK removal**  
+   The official SDK was removed due to Solana dependency conflicts.  
+   A stubbed `useDynamicUser.ts` and `Login.tsx` simulate authentication and metadata updates.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+3. **Inline styling**  
+   Used for all components to keep the code self‑contained and easy to review.
 
-### `npm run eject`
+4. **Safe evaluation**  
+   All math expressions are parsed through `mathjs.evaluate()` with validation to reject invalid input.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+---
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Testing
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Run unit tests for `evaluate.ts` and `feedback.ts`:
+```bash
+npm test
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Running Locally
 
-## Learn More
+git clone <your_repo_url>
+cd mathler-dynamic
+npm install
+npm start
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Then open http://localhost:3000.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deployment
+
+Deployed easily on Vercel or Netlify:
+
+npm run build
+
+Upload the build/ directory or connect the GitHub repo directly.
+
+## Known Limitations
+
+Dynamic SDK integration is stubbed (no real metadata persistence).
+No crypto minting or token rewards implemented.
+Basic inline styling; not mobile‑optimized.
+
+## Future Improvements
+
+Re‑enable Dynamic SDK once Solana dependency is patched.
+Add NFT reward or token counter for solved puzzles.
+Improve animations and mobile responsiveness.
